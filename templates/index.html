@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Listener Segmentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            color: #1DB954; /* Spotify green */
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        form {
+            background-color: #181818;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #b3b3b3;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #282828;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input[type="number"]:focus {
+            outline: 2px solid #1DB954;
+        }
+
+        input[type="submit"] {
+            background-color: #1DB954;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #1ed760;
+            transform: scale(1.02);
+        }
+
+        .prediction-container {
+            background-color: #181818;
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border-left: 5px solid #1DB954;
+        }
+
+        .prediction-title {
+            color: #1DB954;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .prediction-result {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <h2>Music Listener Segmentation<br>K-Means Clustering Analysis</h2>
+
+    <form method="POST" action="/predict">
+        <label for="listening_hours">Listening Hours per Week:</label>
+        <input type="number" id="listening_hours" name="listening_hours" step="0.1" min="0" max="168" required>
+
+        <label for="genre_count">Number of Genres Listened To:</label>
+        <input type="number" id="genre_count" name="genre_count" step="1" min="1" max="50" required>
+
+        <label for="playlist_count">Playlist Count:</label>
+        <input type="number" id="playlist_count" name="playlist_count" step="1" min="0" max="500" required>
+
+        <input type="submit" value="Predict Listener Cluster">
+    </form>
+
+    {% if prediction %}
+    <div class="prediction-container">
+        <div class="prediction-title">YOUR LISTENER PROFILE</div>
+        <div class="prediction-result">{{ prediction }}</div>
+    </div>
+    {% endif %}
+</body>
+</html>
